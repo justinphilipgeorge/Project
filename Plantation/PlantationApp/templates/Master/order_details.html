@@ -1,0 +1,63 @@
+
+{% extends "Master/header_adm.html" %}
+{% block content %}
+{% load static %}
+
+
+<div id="page-wrapper">
+    <div class="main-page">
+        <div class="forms">
+
+            <h3 class="title1">Order List</h3>
+
+            <div class="col-sm-12" style="margin-top: 10px;">
+    <div class="form-title">
+                    <h4>Order List :</h4>
+                </div>
+                {% if messages %}
+                <ul class="messages">
+                    {% for message in messages %}
+                  <div class="alert alert-success"> {{message }}</div>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+    <table class="table table-striped table-bordered">
+      <thead><th>Id</th><th>Product Name</th><th>Quanitity</th><th>Image</th><th>Price</th><th>Total Price</th><th>User details</th><th>Plantation details</th><th>status</th></thead>
+
+      {%  for k in data  %}
+
+        <tr>
+
+
+          <td>{{forloop.counter}}</td>
+              <td>{{k.8}}</td>
+              <td>{{k.3}}</td>
+              <td><img src="{{k.10}}" width="100" height="80"></td>
+              <td>{{k.11}}</td>
+              <td>{{k.2}}</td>
+              <td>Name : {{k.12}}<br>
+                Phone Number : {{k.13}}<br>
+                Email : {{k.14}}<br>
+                Address :{{k.15}}<br>
+              </td>
+              <td>Plantation Name : {{k.18}}<br>
+                Address : {{k.19}}<br>
+                Owner : {{k.20}}<br>
+                Email : {{k.21}}<br>
+                Phone : {{k.22}}<br>
+              </td>
+              <td>{{k.4}}</td>
+
+
+          </tr>
+
+          {% endfor  %}
+    </table>
+            </div>
+            <div class="row">
+
+        </div>
+    </div>
+</div>
+<!--footer-->
+{% endblock %}
